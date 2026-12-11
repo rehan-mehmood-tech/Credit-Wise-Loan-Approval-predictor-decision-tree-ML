@@ -1,0 +1,103 @@
+{
+  "project": "CreditWise",
+  "algorithm": "DecisionTreeClassifier",
+  "dataset_rows": 4269,
+  "training_rows": 3415,
+  "testing_rows": 854,
+  "features": [
+    "no_of_dependents",
+    "education",
+    "self_employed",
+    "income_annum",
+    "loan_amount",
+    "loan_term",
+    "cibil_score",
+    "residential_assets_value",
+    "commercial_assets_value",
+    "luxury_assets_value",
+    "bank_asset_value"
+  ],
+  "categorical_features": [
+    "education",
+    "self_employed"
+  ],
+  "numeric_features": [
+    "no_of_dependents",
+    "income_annum",
+    "loan_amount",
+    "loan_term",
+    "cibil_score",
+    "residential_assets_value",
+    "commercial_assets_value",
+    "luxury_assets_value",
+    "bank_asset_value"
+  ],
+  "target": "loan_status",
+  "target_mapping": {
+    "Rejected": 0,
+    "Approved": 1
+  },
+  "metrics": {
+    "accuracy": 0.9812646370023419,
+    "precision": 0.9795158286778398,
+    "recall": 0.9905838041431262,
+    "f1": 0.9850187265917603,
+    "roc_auc": 0.9919860302134532
+  },
+  "best_parameters": {
+    "classifier__class_weight": null,
+    "classifier__max_depth": null,
+    "classifier__min_samples_leaf": 1,
+    "classifier__min_samples_split": 20
+  },
+  "sklearn_version": "1.6.1",
+  "numeric_ranges": {
+    "no_of_dependents": {
+      "min": 0.0,
+      "max": 5.0
+    },
+    "income_annum": {
+      "min": 200000.0,
+      "max": 9900000.0
+    },
+    "loan_amount": {
+      "min": 300000.0,
+      "max": 38800000.0
+    },
+    "loan_term": {
+      "min": 2.0,
+      "max": 20.0
+    },
+    "cibil_score": {
+      "min": 300.0,
+      "max": 900.0
+    },
+    "residential_assets_value": {
+      "min": -100000.0,
+      "max": 29100000.0
+    },
+    "commercial_assets_value": {
+      "min": 0.0,
+      "max": 19400000.0
+    },
+    "luxury_assets_value": {
+      "min": 300000.0,
+      "max": 39200000.0
+    },
+    "bank_asset_value": {
+      "min": 0.0,
+      "max": 14700000.0
+    }
+  },
+  "categorical_options": {
+    "education": [
+      "Graduate",
+      "Not Graduate"
+    ],
+    "self_employed": [
+      "No",
+      "Yes"
+    ]
+  },
+  "disclaimer": "Educational model; not a real lending decision."
+}

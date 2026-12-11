@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve the supplied dataset byte for byte across checkouts.
+loan_approval_dataset.csv -text

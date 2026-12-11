@@ -1,0 +1,11 @@
+{
+  "title": "CreditWise | Loan Approval Intelligence",
+  "description": "Explore loan approval trends, review Decision Tree performance, and compare applicant scenarios with a data-informed loan analysis workspace.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
