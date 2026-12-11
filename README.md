@@ -180,12 +180,14 @@ For example, `GET /analytics?loan_status=Approved&education=Graduate` intersects
 
 ### Render backend
 
-Create a Blueprint from the existing GitHub repository’s `main` branch using [render.yaml](render.yaml). The Blueprint provisions a free Python web service with Python 3.12 and the following settings. Once provisioned, confirm that `/health` returns `{"status":"ready"}`. A free instance may take time to restart after inactivity. [Render Blueprint reference](https://render.com/docs/blueprint-spec)
+Create a Blueprint from the existing GitHub repository’s `main` branch using [render.yaml](render.yaml). The Blueprint sets `PYTHON_VERSION=3.12.16` for its free Python web service. A service set up directly in Render uses the root [.python-version](.python-version) unless its dashboard has a `PYTHON_VERSION` override. Set any such override to `3.12.16` and use the commands below. The build requires prebuilt wheels for every dependency. [Render Python version settings](https://render.com/docs/python-version)
 
 ```bash
-pip install -r backend/requirements.txt
+python -m pip install --only-binary=:all: -r backend/requirements.txt
 python -m uvicorn backend.main:app --host 0.0.0.0 --port "$PORT" --no-access-log
 ```
+
+If the service has auto-deploy enabled, check the deploy triggered by the push. For a dashboard-managed service whose previous build used a different Python version, save the settings and use **Manual Deploy → Clear build cache & deploy** if a fresh deploy has yet to run. Confirm the build log reports Python 3.12.16 and the deployed `/health` returns `{"status":"ready"}`. [Render deploy options](https://render.com/docs/deploys)
 
 ### Streamlit Community Cloud
 
